@@ -42,14 +42,19 @@ alias reload='source ~/.zshrc'
 
 gclone() { gh repo clone "$1"; }
 
-# nixpkgs names the Zed cli `zeditor`. Under WSL, `zed` is the Windows install's
-# script, which opens a WSL remote session. zed.exe resolves a relative path
-# against its Windows cwd and opens it locally, so paths go absolute.
+# nixpkgs names the Zed cli `zeditor`; every other install names it `zed`.
+# Under WSL, `zed` is the Windows install's script, which opens a WSL remote
+# session. zed.exe resolves a relative path against its Windows cwd and opens
+# it locally, so paths go absolute.
 zed() {
   local cli=zed
   local arg
   local -a args
   (( $+commands[zed] )) || cli=zeditor
+  if (( ! $+commands[$cli] )); then
+    print -u2 "zed: neither zed nor zeditor is on PATH"
+    return 127
+  fi
   for arg in "${@:-.}"; do
     case $arg in
       -*|*://*) args+=("$arg") ;;
