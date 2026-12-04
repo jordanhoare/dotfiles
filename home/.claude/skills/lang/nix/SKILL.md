@@ -45,7 +45,7 @@ Run `nix build '.#darwinConfigurations.macos.system'` (or the matching `homeConf
 
 ## Adding a tool
 
-Add the package to `home.packages` in `nix/modules/base.nix`, or the platform module when it only applies to one. macOS GUI apps that nixpkgs cannot build go in the `homebrew.casks` list in `macos.nix`; `cleanup = "zap"` makes that list authoritative, so removing an entry uninstalls the app.
+Add the package to `home.packages` in `nix/modules/base.nix`, or the platform module when it only applies to one. macOS GUI apps that nixpkgs cannot build go in the `homebrew.casks` list in `macos.nix`; `cleanup = "zap"` makes that list authoritative, so removing an entry uninstalls the app. A cask links its cli into `/opt/homebrew/bin`, which `environment.systemPath` in `macos.nix` appends to `PATH`.
 
 Language runtimes are the exception: node, python and go come from mise, never from Nix.
 
