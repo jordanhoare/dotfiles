@@ -31,6 +31,10 @@
     ];
   };
 
+  # Casks link their clis here (zed), and no shell startup file adds it.
+  # Last on PATH, so a brew binary never shadows a Nix or system one.
+  environment.systemPath = lib.mkAfter [ "/opt/homebrew/bin" ];
+
   # Nix is installed and managed by Determinate (its own daemon), which conflicts
   # with nix-darwin's native Nix management. Hand control to Determinate.
   nix.enable = false;
