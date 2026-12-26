@@ -278,9 +278,9 @@
       data = ''
         wallpaper_source="${../../config/wallpapers/wallpaper.jpg}"
         wallpaper_copy="$HOME/Library/Application Support/dotfiles/$(basename "$wallpaper_source")"
-        run install -D -m 644 "$wallpaper_source" "$wallpaper_copy"
-        run /usr/bin/osascript -e "tell application \"System Events\" to tell every desktop to set picture to POSIX file \"$wallpaper_copy\"" \
-          || warnEcho "setWallpaper: osascript could not set the wallpaper"
+        run install -D -m 644 "$wallpaper_source" "$wallpaper_copy" \
+          && run /usr/bin/osascript -e "tell application \"System Events\" to tell every desktop to set picture to POSIX file \"$wallpaper_copy\"" \
+          || warnEcho "setWallpaper: could not set the wallpaper"
       '';
     };
   };
