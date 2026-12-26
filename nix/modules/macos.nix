@@ -183,16 +183,6 @@
     RunAtLoad = true;
   };
 
-  # -g and -j open each app in the background and hidden at login.
-  launchd.user.agents.proton-apps.serviceConfig = {
-    ProgramArguments = [
-      "/bin/sh"
-      "-c"
-      ''for app in "Proton Mail" "Proton Drive" "Proton Pass"; do /usr/bin/open -gj -a "/Applications/$app.app"; done''
-    ];
-    RunAtLoad = true;
-  };
-
   # Weekly Nix garbage collection. Determinate owns /etc/nix/nix.conf so
   # min-free/max-free auto-gc gets clobbered on its updates; a launchd job is
   # the predictable path. 7 days is enough rollback headroom since flake.lock
