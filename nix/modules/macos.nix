@@ -147,8 +147,7 @@
       };
 
       # Default-app bindings, written to the LaunchServices preferences. macOS can
-      # overwrite these with its own state, so setDefaultMailApp also sets mailto
-      # through the API.
+      # overwrite these with its own state, so setDefaultMailApp also sets mailto.
       "com.apple.LaunchServices/com.apple.launchservices.secure" = {
         LSHandlers =
           let
@@ -283,16 +282,8 @@
       after = [ "refreshLaunchServices" ];
       before = [ ];
       data = ''
-        if [[ -e "/Applications/Proton Mail.app" ]]; then
-          status=$($DRY_RUN_CMD /usr/bin/osascript -l JavaScript -e '
-            ObjC.import("CoreServices");
-            ObjC.bindFunction("LSSetDefaultHandlerForURLScheme", ["int", ["id", "id"]]);
-            $.LSSetDefaultHandlerForURLScheme($("mailto"), $("ch.protonmail.desktop"));
-          ' 2>&1) || true
-          if [[ -z "''${DRY_RUN_CMD:-}" && "$status" != "0" ]]; then
-            echo "warning: could not make Proton Mail the default mail app: $status" >&2
-          fi
-        fi
+        $DRY_RUN_CMD ${pkgs.duti}/bin/duti -s ch.protonmail.desktop mailto \
+          || echo "warning: could not make Proton Mail the default mail app" >&2
       '';
     };
 
