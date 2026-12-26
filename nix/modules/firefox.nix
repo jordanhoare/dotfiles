@@ -53,7 +53,10 @@ in
 
       Handlers = {
         schemes = {
-          mailto = {
+          mailto = if pkgs.stdenv.hostPlatform.isDarwin then {
+            action = "useSystemDefault";
+            ask = false;
+          } else {
             action = "useHelperApp";
             ask = false;
             handlers = [{

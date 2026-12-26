@@ -141,7 +141,8 @@
             scheme = app: name: { LSHandlerURLScheme = name; LSHandlerRoleAll = app; };
             content = app: name: { LSHandlerContentType = name; LSHandlerRoleAll = app; };
           in
-          map (scheme "org.nixos.firefox") [ "mailto" "http" "https" ]
+          map (scheme "org.nixos.firefox") [ "http" "https" ]
+          ++ [ (scheme "ch.protonmail.desktop" "mailto") ]
           ++ map (content "org.nixos.firefox") [ "public.html" "com.adobe.pdf" ]
           ++ map (content "md.obsidian") [ "net.daringfireball.markdown" ]
           ++ map (content "dev.zed.Zed") [
