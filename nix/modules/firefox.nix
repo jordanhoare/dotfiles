@@ -106,23 +106,6 @@ in
                 ];
               }
               {
-                name = "Proton";
-                bookmarks = [
-                  {
-                    name = "Mail";
-                    url = "https://mail.proton.me";
-                  }
-                  {
-                    name = "Drive";
-                    url = "https://drive.proton.me";
-                  }
-                  {
-                    name = "Pass";
-                    url = "https://pass.proton.me";
-                  }
-                ];
-              }
-              {
                 name = "Cloud";
                 bookmarks = [
                   {
@@ -187,6 +170,18 @@ in
                     url = "https://account.proton.me";
                   }
                 ];
+              }
+              {
+                name = "Mail";
+                url = "https://mail.proton.me";
+              }
+              {
+                name = "Drive";
+                url = "https://drive.proton.me";
+              }
+              {
+                name = "Pass";
+                url = "https://pass.proton.me";
               }
               {
                 name = "Outlook";

@@ -143,9 +143,10 @@
   const NAME = "__NAME__";
 
   const LINKS = [
-    ["Outlook", "https://outlook.live.com"],
-    ["GitHub",  "https://github.com"],
-    ["Drive",   "https://drive.google.com"]
+    ["Mail",   "https://mail.proton.me"],
+    ["Drive",  "https://drive.proton.me"],
+    ["Pass",   "https://pass.proton.me"],
+    ["GitHub", "https://github.com"]
   ];
   document.getElementById("links").innerHTML =
     LINKS.map(([name, url]) => `<a href="${url}">${name}</a>`).join("");
