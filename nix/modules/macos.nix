@@ -193,43 +193,6 @@
     RunAtLoad = true;
   };
 
-  # The apps show their windows at login even when opened hidden, so this hides
-  # each one once, when its first window appears. It gives up after a minute.
-  launchd.user.agents.hide-login-apps.serviceConfig = {
-    ProgramArguments = [
-      "/usr/bin/osascript"
-      "-l"
-      "JavaScript"
-      "-e"
-      ''
-        ObjC.import("AppKit");
-        ObjC.import("CoreGraphics");
-        const started = Date.now();
-        let pending = [
-          "com.bitwarden.desktop",
-          "ch.protonmail.desktop",
-          "ch.protonmail.drive",
-          "me.proton.pass.electron",
-          "ch.protonvpn.mac",
-        ];
-        while (pending.length && Date.now() - started < 60000) {
-          const windows = ObjC.deepUnwrap(ObjC.castRefToObject($.CGWindowListCopyWindowInfo(1, 0))) || [];
-          const visible = new Set(windows.filter(w => w.kCGWindowLayer === 0).map(w => w.kCGWindowOwnerPID));
-          pending = pending.filter(id => {
-            const app = $.NSRunningApplication.runningApplicationsWithBundleIdentifier(id).js[0];
-            if (!app || !visible.has(app.processIdentifier)) return true;
-            const launched = app.launchDate.isNil() ? started : app.launchDate.timeIntervalSince1970 * 1000;
-            // Leaves apps alone when an apply, not a login, starts this agent.
-            if (started - launched < 120000) app.hide;
-            return false;
-          });
-          $.NSRunLoop.currentRunLoop.runUntilDate($.NSDate.dateWithTimeIntervalSinceNow(0.25));
-        }
-      ''
-    ];
-    RunAtLoad = true;
-  };
-
   # Weekly Nix garbage collection. Determinate owns /etc/nix/nix.conf so
   # min-free/max-free auto-gc gets clobbered on its updates; a launchd job is
   # the predictable path. 7 days is enough rollback headroom since flake.lock
