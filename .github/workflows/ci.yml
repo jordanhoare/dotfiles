@@ -81,6 +81,9 @@ jobs:
 
       - name: lint and format hooks
         run: mise exec -- prek run --all-files --show-diff-on-failure
+        env:
+          # zizmor skips its online audits without a token, and still passes.
+          GITHUB_TOKEN: ${{ github.token }}
 
       # The gitleaks hook scans staged changes only, and CI stages nothing.
       - name: secret scan over the full history
@@ -140,9 +143,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: jdx/mise-action@c37c93293d6b742fc901e1406b8f764f6fb19dac # v2.4.4
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           install: false
+          # Later steps install tools through the GitHub API, which rate-limits anonymous calls.
+          persist_github_token: true
 
       - name: tasks parse and dispatch
         shell: pwsh
