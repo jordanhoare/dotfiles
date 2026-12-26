@@ -89,8 +89,5 @@ in
       source = ../../bin;
       recursive = true;
     };
-
-    ".config/wallpapers/source.jpg".source = ../../config/wallpapers/source.jpg;
-    ".config/wallpapers/wallpaper.jpg".source = ../../config/wallpapers/wallpaper.jpg;
   };
 }

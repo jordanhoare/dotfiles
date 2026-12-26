@@ -39,7 +39,7 @@ On Linux, Firefox is installed from nixpkgs directly. On WSL, Firefox is a Windo
 
 Enterprise policies are declared in `nix/modules/firefox.nix` under `programs.firefox.policies` and cover: telemetry suppression, first-run UI suppression, and force-installation of extensions.
 
-`config/firefox/arkenfox.js` is the upstream arkenfox `user.js` fetched verbatim. `config/firefox/user-overrides.js` contains personal overrides applied on top, following the standard arkenfox override pattern. Both files are concatenated via `programs.firefox.profiles.<name>.extraConfig` in `nix/modules/firefox.nix`.
+`nix/modules/firefox.nix` fetches the upstream arkenfox `user.js` at a pinned commit and hash. `config/firefox/user-overrides.js` contains personal overrides applied on top, following the standard arkenfox override pattern. The two are concatenated via `programs.firefox.profiles.<name>.extraConfig` in `nix/modules/firefox.nix`.
 
 `privacy.resistFingerprinting` is intentionally omitted from the overrides. The goal is strong telemetry and tracking resistance within the common hardened-Firefox population, not resistance against active fingerprinting adversaries.
 
@@ -51,5 +51,5 @@ Enterprise policies are declared in `nix/modules/firefox.nix` under `programs.fi
 - The Nix-packaged Firefox sets `MOZ_SYSTEM_DIR` to a read-only nix store path, so `/Library/Application Support/Mozilla/` is not read on macOS - policies must be baked into the app bundle
 - Extensions are force-installed silently on first launch via enterprise policy; no user interaction required
 - All browser profiles share the arkenfox base; per-profile differences live in `user-overrides.js`
-- `arkenfox.js` must be periodically refreshed from upstream to track new Firefox releases
+- The arkenfox commit and hash must be periodically bumped by hand to track new Firefox releases
 - Some sites may require per-site exceptions added to `user-overrides.js`

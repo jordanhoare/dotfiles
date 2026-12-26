@@ -2,7 +2,7 @@
 
 ## Arkenfox
 
-The upstream [arkenfox/user.js](https://github.com/arkenfox/user.js) hardening preset, committed verbatim at `config/firefox/arkenfox.js` and applied under `config/firefox/user-overrides.js`. `privacy.resistFingerprinting` stays off: it marks the browser as unique outside a large anonymity set.
+The upstream [arkenfox/user.js](https://github.com/arkenfox/user.js) hardening preset, fetched at a pinned commit by `nix/modules/firefox.nix` and applied under `config/firefox/user-overrides.js`. `privacy.resistFingerprinting` stays off: it marks the browser as unique outside a large anonymity set.
 
 ## Bootstrap
 
@@ -42,7 +42,7 @@ A top-level repo directory whose files are linked into place: `home/` to `~`, `c
 
 ## Pin
 
-A version the repo holds for a Platform to reproduce: an input in `flake.lock`, a tool in one of the three Mise `[tools]` tables, an action digest in a workflow, or a hook revision. A Pin is always a full version and moves only through a Renovate pull request, never by a command on a machine. The commit scope for such a change is `deps`.
+A version the repo holds for a Platform to reproduce: an input in `flake.lock`, a tool in one of the three Mise `[tools]` tables, an action digest in a workflow, or a hook revision. A Pin is always a full version and moves only through a Renovate pull request, never by a command on a machine. The one exception is the [Arkenfox](#arkenfox) commit and hash, bumped by hand in a pull request. The commit scope for such a change is `deps`.
 
 ## Platform
 

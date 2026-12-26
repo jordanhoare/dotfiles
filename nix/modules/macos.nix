@@ -267,13 +267,21 @@
       fi
     '';
 
+    # macOS loads the wallpaper at login, before the encrypted /nix volume mounts,
+    # so it must point at a copy outside the store. The store hash in the copy's
+    # name makes macOS reload the image when it changes.
     # First run from a bare Ghostty window triggers a one-time TCC prompt;
     # after that it works from tmux or anywhere else under Ghostty.
-    home.activation.setWallpaper = ''
-      WALLPAPER=$(readlink -f "$HOME/.config/wallpapers/wallpaper.jpg" 2>/dev/null)
-      if [[ -f "$WALLPAPER" ]]; then
-        osascript -e "tell application \"System Events\" to tell every desktop to set picture to POSIX file \"$WALLPAPER\"" 2>/dev/null || true
-      fi
-    '';
+    home.activation.setWallpaper = {
+      after = [ "writeBoundary" ];
+      before = [ ];
+      data = ''
+        wallpaper_source="${../../config/wallpapers/wallpaper.jpg}"
+        wallpaper_copy="$HOME/Library/Application Support/dotfiles/$(basename "$wallpaper_source")"
+        run install -D -m 644 "$wallpaper_source" "$wallpaper_copy" \
+          && run /usr/bin/osascript -e "tell application \"System Events\" to tell every desktop to set picture to POSIX file \"$wallpaper_copy\"" \
+          || warnEcho "setWallpaper: could not set the wallpaper"
+      '';
+    };
   };
 }
