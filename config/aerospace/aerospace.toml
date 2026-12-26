@@ -1,7 +1,10 @@
 # AeroSpace - i3-like tiling WM for macOS
 # https://nikitabobko.github.io/AeroSpace/guide
 
-start-at-login = true
+config-version = 2
+
+# A launchd agent starts AeroSpace: this setting did not open it after a reboot.
+start-at-login = false
 after-login-command = []
 after-startup-command = []
 
@@ -16,6 +19,9 @@ default-root-container-orientation = 'auto'
 # Match macOS native behaviour - jump to the workspace a focused window lives on.
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 automatically-unhide-macos-hidden-apps = false
+
+# Version 2 no longer infers these from the bindings below.
+persistent-workspaces = ['1', '2', '3', '4', '5', '6', '7', '8', '9']
 
 [gaps]
 inner.horizontal = 8

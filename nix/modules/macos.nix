@@ -177,6 +177,11 @@
     };
   };
 
+  launchd.user.agents.aerospace.serviceConfig = {
+    ProgramArguments = [ "/usr/bin/open" "-g" "-a" "/Applications/AeroSpace.app" ];
+    RunAtLoad = true;
+  };
+
   # -g and -j open each app in the background and hidden at login.
   launchd.user.agents.proton-apps.serviceConfig = {
     ProgramArguments = [
