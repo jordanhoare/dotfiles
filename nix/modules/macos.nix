@@ -72,6 +72,16 @@
       mineffect = "scale";
       show-recents = false;
       mru-spaces = false;
+      # Authoritative: an app pinned by hand is unpinned on the next apply.
+      persistent-apps = [
+        "/Applications/Bitwarden.app"
+        "/Applications/Ghostty.app"
+        "/Applications/Zed.app"
+        "/Applications/Obsidian.app"
+        "/Applications/Proton Mail.app"
+        "/Applications/Proton Drive.app"
+        "/Applications/Proton Pass.app"
+      ];
     };
 
     finder = {
@@ -162,6 +172,16 @@
           ];
       };
     };
+  };
+
+  # -g and -j open each app in the background and hidden at login.
+  launchd.user.agents.proton-apps.serviceConfig = {
+    ProgramArguments = [
+      "/bin/sh"
+      "-c"
+      ''for app in "Proton Mail" "Proton Drive" "Proton Pass"; do /usr/bin/open -gj -a "/Applications/$app.app"; done''
+    ];
+    RunAtLoad = true;
   };
 
   # Weekly Nix garbage collection. Determinate owns /etc/nix/nix.conf so
