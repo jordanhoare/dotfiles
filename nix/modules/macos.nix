@@ -73,14 +73,17 @@
       show-recents = false;
       mru-spaces = false;
       # Authoritative: an app pinned by hand is unpinned on the next apply.
+      # Finder is always first and cannot be listed.
       persistent-apps = [
-        "/Applications/Bitwarden.app"
         "/Applications/Ghostty.app"
-        "/Applications/Zed.app"
-        "/Applications/Obsidian.app"
         "/Applications/Proton Mail.app"
         "/Applications/Proton Drive.app"
         "/Applications/Proton Pass.app"
+        "/Applications/ProtonVPN.app"
+        "/Applications/Obsidian.app"
+        "/Applications/Zed.app"
+        "/Users/${username}/Applications/Firefox.app"
+        "/Applications/Bitwarden.app"
       ];
     };
 
