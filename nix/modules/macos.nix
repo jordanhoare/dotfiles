@@ -24,6 +24,9 @@
       "docker-desktop"
       "ghostty"
       "protonvpn"
+      "proton-mail"
+      "proton-drive"
+      "proton-pass"
       "nikitabobko/tap/aerospace"
       "obsidian"
       "zed"
@@ -232,7 +235,7 @@
       after = [ "linkApps" ];
       before = [ ];
       data = ''
-        for app in VLC.app Obsidian.app "Zed.app" Ghostty.app ProtonVPN.app; do
+        for app in VLC.app Obsidian.app "Zed.app" Ghostty.app ProtonVPN.app "Proton Mail.app" "Proton Drive.app" "Proton Pass.app"; do
           if [[ -e "/Applications/$app" ]]; then
             $DRY_RUN_CMD /usr/bin/xattr -dr com.apple.quarantine "/Applications/$app" 2>/dev/null || true
           fi

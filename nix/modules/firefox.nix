@@ -70,6 +70,7 @@ in
         "leechblockng@proginosko.com"
         "@news-feed-eradicator"
         "vpn@proton.ch"
+        "78272b6fa58f4a1abaac99321d503a20@proton.me"
         "clipper@obsidian.md"
         "{ad81280b-0506-473b-815b-9fbbdd754448}"
       ] forceInstalled;
@@ -98,6 +99,23 @@ in
                   {
                     name = "Drive";
                     url = "https://drive.google.com";
+                  }
+                ];
+              }
+              {
+                name = "Proton";
+                bookmarks = [
+                  {
+                    name = "Mail";
+                    url = "https://mail.proton.me";
+                  }
+                  {
+                    name = "Drive";
+                    url = "https://drive.proton.me";
+                  }
+                  {
+                    name = "Pass";
+                    url = "https://pass.proton.me";
                   }
                 ];
               }
