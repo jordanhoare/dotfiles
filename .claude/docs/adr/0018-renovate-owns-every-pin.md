@@ -25,4 +25,3 @@
 - Repository settings outside the repo: auto-merge on, squash as the one merge method, a ruleset on `main` that requires `ci`, and the `production` environment holding `RENOVATE_TOKEN`.
 - A security patch arrives with the next weekly pull request. Renovate's vulnerability alerts cover OSV ecosystems, not mise's github backend or nixpkgs, so the schedule window is the only lever on latency.
 - `zizmor` runs its default `hash-pin` policy, since every `uses:` carries a digest.
-- Research behind this decision: `.claude/docs/research/2026-10-29-renovate-pins.md`.

@@ -2,7 +2,7 @@
 
 ## Arkenfox
 
-The upstream [arkenfox/user.js](https://github.com/arkenfox/user.js) hardening preset, committed verbatim at `config/firefox/arkenfox.js` and applied under `config/firefox/user-overrides.js`. `privacy.resistFingerprinting` stays off: it marks the browser as unique outside a large anonymity set.
+The upstream [arkenfox/user.js](https://github.com/arkenfox/user.js) hardening preset, fetched at a pinned commit by `nix/modules/firefox.nix` and applied under `config/firefox/user-overrides.js`. `privacy.resistFingerprinting` stays off: it marks the browser as unique outside a large anonymity set.
 
 ## Bootstrap
 

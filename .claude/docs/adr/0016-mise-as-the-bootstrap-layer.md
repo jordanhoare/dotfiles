@@ -28,4 +28,3 @@ mise was also installed twice on Unix machines: once by Home Manager, once by wh
 - Nix on every Unix machine is Determinate Nix. macOS already set `nix.enable = false` in nix-darwin for that reason.
 - The headless Xcode Command Line Tools install uses the `softwareupdate` route from Homebrew's installer, which Apple does not document. `install.sh` falls back to `xcode-select --install` when it fails.
 - `mise run` installs every missing tool in the repo's `[tools]` before the first task runs, and on a fresh machine the baseline is not linked yet. A repo tool that needs another tool to install, such as a pip-backed linter that needs `uv`, fails `mise run bootstrap` before Nix is installed. Repo tools must not block bootstrap.
-- Research behind this decision: `.claude/docs/research/2026-10-27-mise-bootstrap.md` and `.claude/docs/research/2026-10-27-mise-repo-tool-pins.md`.

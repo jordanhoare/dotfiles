@@ -1,7 +1,11 @@
 { config, pkgs, lib, ... }:
 
 let
-  arkenfox = builtins.readFile ../../config/firefox/arkenfox.js;
+  # arkenfox 144. To refresh, change the commit and the hash together.
+  arkenfox = builtins.readFile (builtins.fetchurl {
+    url = "https://raw.githubusercontent.com/arkenfox/user.js/bb45863be796d331717e2b5d6e490f0d3e3cf93f/user.js";
+    sha256 = "sha256-5KszxpFImRdc9wNeDlei1/CKyIfY+VfxGZ5+Sbvn4z4=";
+  });
   overridesRaw = builtins.readFile ../../config/firefox/user-overrides.js;
   overrides = lib.replaceStrings [ "__HOME__" ] [ config.home.homeDirectory ] overridesRaw;
 
