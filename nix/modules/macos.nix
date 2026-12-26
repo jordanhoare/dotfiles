@@ -142,9 +142,9 @@
         OldPrefsVersion = 4;
       };
 
-      # Default-app bindings via LaunchServices (Apple's own API, no third-party
-      # tooling). lsregister is flushed in an activation script below so the
-      # new bindings take effect without a logout.
+      # Default-app bindings, written to the LaunchServices preferences. macOS can
+      # overwrite these with its own state, so setDefaultMailApp also sets mailto
+      # through the API.
       "com.apple.LaunchServices/com.apple.launchservices.secure" = {
         LSHandlers =
           let
@@ -276,6 +276,24 @@
       data = ''
         $DRY_RUN_CMD /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/Support/lsregister \
           -f -R /Applications "$HOME/Applications" 2>/dev/null || true
+      '';
+    };
+
+    # Runs after refreshLaunchServices so Proton Mail is registered by then.
+    home.activation.setDefaultMailApp = {
+      after = [ "refreshLaunchServices" ];
+      before = [ ];
+      data = ''
+        if [[ -e "/Applications/Proton Mail.app" ]]; then
+          status=$($DRY_RUN_CMD /usr/bin/osascript -l JavaScript -e '
+            ObjC.import("CoreServices");
+            ObjC.bindFunction("LSSetDefaultHandlerForURLScheme", ["int", ["id", "id"]]);
+            $.LSSetDefaultHandlerForURLScheme($("mailto"), $("ch.protonmail.desktop"));
+          ' 2>&1) || true
+          if [[ -z "''${DRY_RUN_CMD:-}" && "$status" != "0" ]]; then
+            echo "warning: could not make Proton Mail the default mail app: $status" >&2
+          fi
+        fi
       '';
     };
 
