@@ -21,6 +21,7 @@
       cleanup = "zap";
     };
     casks = [
+      "bitwarden"
       "docker-desktop"
       "ghostty"
       "protonvpn"
@@ -264,7 +265,7 @@
       after = [ "linkApps" ];
       before = [ ];
       data = ''
-        for app in VLC.app Obsidian.app "Zed.app" Ghostty.app ProtonVPN.app "Proton Mail.app" "Proton Drive.app" "Proton Pass.app"; do
+        for app in Bitwarden.app VLC.app Obsidian.app "Zed.app" Ghostty.app ProtonVPN.app "Proton Mail.app" "Proton Drive.app" "Proton Pass.app"; do
           if [[ -e "/Applications/$app" ]]; then
             $DRY_RUN_CMD /usr/bin/xattr -dr com.apple.quarantine "/Applications/$app" 2>/dev/null || true
           fi
