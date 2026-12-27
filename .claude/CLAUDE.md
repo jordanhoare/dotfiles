@@ -82,7 +82,7 @@ reach the harness. Adding a skill, or a whole new bucket, needs no Nix change.
 ```bash
 mise tasks        # list the four tasks; --hidden shows the steps they call
 mise run apply    # install packages, link dotfiles, install git hooks (nix-darwin, Home Manager, or win/apply.ps1)
-mise run secrets  # restore SSH keys from Bitwarden, then decrypt every *.sops file
+mise run secrets  # restore SSH keys from Proton Pass, then decrypt every *.sops file
 mise run upgrade  # pull the merged renovate bumps, apply, then upgrade the unpinned tools
 ```
 
@@ -111,7 +111,7 @@ One installer per tool (ADR 0002): if mise can install it and a project may pin 
 
 ## SSH and secrets
 
-Private keys are never committed - restored from Bitwarden via `mise run secrets`.
+Private keys are never committed - restored from Proton Pass via `mise run secrets`.
 
 An encrypted file is a `*.sops` file in the package matching its target: `home/<path>.sops` decrypts to `~/<path>`, `config/<path>.sops` to `~/.config/<path>`. One `.sops.yaml` rule encrypts them to `~/.ssh/personal`. `mise run decrypt` writes them all, on every platform; a committed config includes each (`[includeIf]` in `config/git/config`, `Include ~/.ssh/config.d/*` in `home/.ssh/config`). Add or change one with `sops edit <path>.sops`, never by editing the decrypted copy. The `sops` prek hook fails a commit that tracks an unencrypted `*.sops` file or the plaintext beside one (ADR 0017).
 

@@ -5,7 +5,7 @@
 # yaml anchors are the only way to reuse a recipient across rules in .sops.yaml.
 keys:
   # The personal SSH public key as an age recipient (sops >= 3.10). The private half
-  # is restored from Bitwarden by `mise run secrets`.
+  # is restored from Proton Pass by `mise run secrets`.
   - &personal ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOLljxwDh6Wzx04GbTvk8M4m3nnSqQQlqTGeKJ0QhgHE
 
 # sops takes the first matching rule: a file with other readers goes above this one.

@@ -29,7 +29,7 @@ git private    # switch to the private profile
 
 ## Secrets
 
-Private keys never enter the repo. Bitwarden holds each account's SSH key and a GitHub PAT. `mise run secrets` restores the keys, logs `gh` in from the PATs, and decrypts every `*.sops` file. An encrypted file is a [sops](https://getsops.io) file in the package matching its target, so `config/git/private.sops` decrypts to `~/.config/git/private`, encrypted to the personal SSH key. A committed config includes each one and no-ops when it is missing.
+Private keys never enter the repo. The `Dotfiles` vault in Proton Pass holds each account's SSH key and a GitHub PAT. `mise run secrets` restores the keys, logs `gh` in from the PATs, and decrypts every `*.sops` file. An encrypted file is a [sops](https://getsops.io) file in the package matching its target, so `config/git/private.sops` decrypts to `~/.config/git/private`, encrypted to the personal SSH key. A committed config includes each one and no-ops when it is missing.
 
 ```bash
 mise run secrets        # restore keys and gh logins, then decrypt

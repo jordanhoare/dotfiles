@@ -27,6 +27,6 @@ On WSL every repository lives on the Windows drive so Windows toolchains can rea
 
 - Application or library code
 - Machine-specific config that cannot be made reproducible across the three platforms
-- Secrets in plaintext - encrypted or restored from Bitwarden, never committed
+- Secrets in plaintext - encrypted or restored from Proton Pass, never committed
 
 ADR 0004 says where each kind of document lives.

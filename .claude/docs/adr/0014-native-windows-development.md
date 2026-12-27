@@ -28,7 +28,7 @@ Projects that build Windows binaries are developed on native Windows, with Claud
 - `win/mise.toml` is a separate file that mirrors `config/mise/config.toml`, minus dotnet and cmake, which winget owns, and localstack, which only runs in WSL. Every other baseline tool has a Windows build
 - The script writes `CLAUDE_CODE_GIT_BASH_PATH` into the copied `settings.json`, pointing at the Git for Windows `bash.exe` from the registry. Claude Code does not reliably find Git Bash on its own, and without it every `.sh` hook falls back to PowerShell and blocks the tool call
 - The script prepends `%LOCALAPPDATA%\mise\shims` to the user `Path`. The non-interactive shells Claude Code spawns never run `mise activate`
-- `mise run secrets` runs `.mise/tasks/secrets.ps1`, which restores `~/.ssh/personal` and `~/.ssh/private` and logs gh in to both accounts from Bitwarden, as `secrets.sh` does on Unix
+- `mise run secrets` runs `.mise/tasks/secrets.ps1`, which restores `~/.ssh/personal` and `~/.ssh/private` and logs gh in to both accounts from Proton Pass, as `secrets.sh` does on Unix
 - `jq` and `delta` come from winget, because the Claude hooks need `jq` and `config/git/config` sets `delta` as the pager
 - `mise run secrets` decrypts every Sops file on Windows as on WSL (ADR 0017), the private identity among them
 - The private profile works on Windows. `config/git/config` carries each private `includeIf` twice, as the `/mnt/d/...` path WSL sees and the `D:/...` path Windows sees, so a private repo gets the private identity from either side

@@ -12,7 +12,7 @@ Open a new shell afterwards.
 
 ## 2. Restore secrets
 
-Logs in to Bitwarden, restores both SSH keys, and decrypts every `*.sops` file to its target.
+Logs in to Proton Pass, restores both SSH keys, and decrypts every `*.sops` file to its target.
 
 ```bash
 mise run secrets
