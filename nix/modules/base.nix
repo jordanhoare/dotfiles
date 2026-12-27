@@ -58,6 +58,7 @@ in
     pwgen
     age
     bitwarden-cli
+    proton-pass-cli
     imagemagick
     fastfetch
     luarocks
