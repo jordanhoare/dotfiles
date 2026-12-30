@@ -7,7 +7,7 @@ runs:
       with:
         extra-conf: experimental-features = nix-command flakes
     - uses: DeterminateSystems/magic-nix-cache-action@84c0677f58dcedf3b91f8223ce36a9ea5b3c84b7 # v15
-    - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+    - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
       with:
         install: false
         # Later steps install tools and resolve pins through the GitHub API, which rate-limits anonymous calls.
